@@ -1,0 +1,41 @@
+.foodNav{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5rem;
+}
+.foodNav h2{
+    font-size: 2.4rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff9100, #e2af06);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    cursor: pointer;
+    text-align: center;
+}
+.foodNav p{
+    font-size: 1.2rem;
+    margin-top: 5px;
+}
+.foodNavBtns{
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.foodNavBtns li{
+    padding: 10px 20px;
+    box-shadow: 0px 0px 5px 0px rgba(0,0,0,.7);
+    border-radius: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+}
+.foodNavBtns li:hover{
+    scale: 1.05;
+    background: linear-gradient(90deg, #adaba9, #b4b4b3);
+}
