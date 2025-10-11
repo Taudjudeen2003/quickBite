@@ -1,0 +1,50 @@
+.food-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.food-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+.food-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.food-card h3 {
+  margin: 12px 0 8px;
+  font-size: 1.2em;
+  color: #333;
+}
+
+.food-card p {
+  margin: 0 0 12px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.food-card button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.food-card button:hover {
+  background-color: #0056b3;
+}
