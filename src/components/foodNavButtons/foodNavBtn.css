@@ -39,3 +39,46 @@
     scale: 1.05;
     background: linear-gradient(90deg, #adaba9, #b4b4b3);
 }
+
+/* Media queries for responsiveness */
+@media (max-width: 768px) {
+    .foodNav {
+        margin-top: 3rem;
+    }
+    .foodNav h2 {
+        font-size: 2rem;
+    }
+    .foodNav p {
+        font-size: 1rem;
+    }
+    .foodNavBtns {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .foodNavBtns li {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .foodNav {
+        margin-top: 2rem;
+    }
+    .foodNav h2 {
+        font-size: 1.5rem;
+    }
+    .foodNav p {
+        font-size: 0.9rem;
+        margin-top: 3px;
+    }
+    .foodNavBtns {
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    .foodNavBtns li {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}

@@ -6,6 +6,7 @@ import riderIcon from '../../assets/Icons/rider-icon.png';
 import userIcon from '../../assets/Icons/user-icon.png';
 import CartIcon from '../../assets/Icons/cart-icon.png';
 import SearchIcon from '../../assets/Icons/search-icon.png';
+import menuIcon from '../../assets/Icons/menu-icon.png';
 
 
 const DROPDOWN_ITEMS = [
@@ -17,6 +18,7 @@ const DROPDOWN_ITEMS = [
 const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [showSearch, setShowSearch] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRefs = {
     Register: useRef(null),
     Login: useRef(null),
@@ -54,10 +56,14 @@ const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
     setShowSearch(!showSearch);
   };
 
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
   return (
     <div className='navbar'>
       <Link to="/" className='logo'>QuickBite.</Link>
-      <ul className='nav-links'>
+      <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
         <li><Link to="/" className='tabs'>Home</Link></li>
         <li><Link to="/about" className='tabs'>About</Link></li>
         <li><Link to="/menu" className='tabs'>Menu</Link></li>
@@ -119,6 +125,7 @@ const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
         <input type="text" placeholder="Search..." className={`search-input ${showSearch ? 'visible' : 'hidden'}`} />
         <Link to="/cart"><img className="cart-icon" src={CartIcon} alt="Cart Icon" /></Link>
       </div>
+      <img src={menuIcon} alt="Menu Icon" className="menu-icon" onClick={toggleMenu} />
     </div>
   );
 }
