@@ -4,6 +4,8 @@ import './navbar.css';
 import StoreIcon from '../../assets/Icons/store-icon.png';
 import riderIcon from '../../assets/Icons/rider-icon.png';
 import userIcon from '../../assets/Icons/user-icon.png';
+import CartIcon from '../../assets/Icons/cart-icon.png';
+import SearchIcon from '../../assets/Icons/search-icon.png';
 
 
 const DROPDOWN_ITEMS = [
@@ -14,10 +16,12 @@ const DROPDOWN_ITEMS = [
 
 const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [showSearch, setShowSearch] = useState(false);
   const dropdownRefs = {
     Register: useRef(null),
     Login: useRef(null),
   };
+  const searchRef = useRef(null);
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -28,15 +32,26 @@ const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
       ) {
         setOpenDropdown(null);
       }
+      if (
+        showSearch &&
+        searchRef.current &&
+        !searchRef.current.contains(event.target)
+      ) {
+        setShowSearch(false);
+      }
     }
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [openDropdown]);
+  }, [openDropdown, showSearch]);
 
   const handleDropdownClick = (type) => {
     setOpenDropdown((prev) => (prev === type ? null : type));
+  };
+
+  const handleSearchClick = () => {
+    setShowSearch(!showSearch);
   };
 
   return (
@@ -99,7 +114,11 @@ const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
           )}
         </li>
       </ul>
-      <button className='order-button'>Order Now</button>
+      <div className='nav-left' ref={searchRef}>
+        <img className={`search-icon ${showSearch ? 'active' : ''}`} src={SearchIcon} alt="Search" onClick={handleSearchClick} />
+        <input type="text" placeholder="Search..." className={`search-input ${showSearch ? 'visible' : 'hidden'}`} />
+        <Link to="/cart"><img className="cart-icon" src={CartIcon} alt="Cart Icon" /></Link>
+      </div>
     </div>
   );
 }
