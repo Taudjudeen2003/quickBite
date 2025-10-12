@@ -7,6 +7,7 @@ import userIcon from '../../assets/Icons/user-icon.png';
 import CartIcon from '../../assets/Icons/cart-icon.png';
 import SearchIcon from '../../assets/Icons/search-icon.png';
 import menuIcon from '../../assets/Icons/menu-icon.png';
+import closeIcon from '../../assets/Icons/close-icon.png';
 
 
 const DROPDOWN_ITEMS = [
@@ -125,7 +126,7 @@ const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
         <input type="text" placeholder="Search..." className={`search-input ${showSearch ? 'visible' : 'hidden'}`} />
         <Link to="/cart"><img className="cart-icon" src={CartIcon} alt="Cart Icon" /></Link>
       </div>
-      <img src={menuIcon} alt="Menu Icon" className="menu-icon" onClick={toggleMenu} />
+      <img src={menuOpen ? closeIcon : menuIcon} alt={menuOpen ? "Close Icon" : "Menu Icon"} className={`menu-icon ${menuOpen ? 'close' : ''}`} onClick={toggleMenu} />
     </div>
   );
 }

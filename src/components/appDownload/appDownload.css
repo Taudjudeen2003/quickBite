@@ -32,5 +32,11 @@
     scale: 1.03;
 }
 
+@media (max-width: 617px){
+    .download-btns img{
+        max-width: 150px;
+    }
+}
+
 
     

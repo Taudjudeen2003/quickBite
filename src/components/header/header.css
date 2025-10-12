@@ -142,9 +142,21 @@ body{
 }
 
 /* Media queries for responsiveness */
-@media (max-width: 768px) {
+@media (max-width: 831px){
+.header {
+        height: 83vh;
+    }
+.order-now, .view-restaurant {
+        font-size: 1rem;
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+}
+
+@media (max-width: 769px) {
     .header {
-        height: 50vh;
+        height: 83vh;
     }
     .header-contents {
         max-width: 90%;
@@ -169,7 +181,7 @@ body{
 
 @media (max-width: 480px) {
     .header {
-        height: 40vh;
+        height: 70vh;
         margin-top: 5rem;
     }
     .header-contents {
@@ -200,5 +212,19 @@ body{
     .bouncing-arrow {
         width: 25px;
         margin-top: 20px;
+    }
+}
+@media (max-width: 400px){
+    .header{
+        height: 70vh;
+        margin-top: 5rem;
+    }
+    .header-first-btn{
+        font-size: 12px;
+        padding: 7px 15px;
+    }
+    .header-first-btn img{
+    width: 15px;
+    height: auto;
     }
 }
