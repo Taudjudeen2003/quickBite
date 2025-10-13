@@ -1,5 +1,4 @@
 import assortedIndomie from './foodImages/assorted-indomie.webp'
-import backgroundImage from './foodImages/background-image.png'
 import banku1 from './foodImages/banku_1.webp'
 import bankuAndTilapia from './foodImages/banku-and-Tilapia.jpg'
 import banku from './foodImages/banku.webp'
@@ -15,7 +14,6 @@ import jollof2 from './foodImages/Jollof_2.jpg'
 import jollof3 from './foodImages/Jollof_3.jpg'
 import jollof4 from './foodImages/Jollof_4.jpg'
 import jollof6 from './foodImages/Jollof_6.jpg'
-import reactSvg from './foodImages/react.svg'
 import riceBalls from './foodImages/rice_baalls.webp'
 import spaghetti1 from './foodImages/Spaghetti_1.jpg'
 import spaghetti2 from './foodImages/Spaghetti_2.jpg'
@@ -26,7 +24,6 @@ import waakye from './foodImages/waakye.webp'
 
 export {
   assortedIndomie,
-  backgroundImage,
   banku1,
   bankuAndTilapia,
   banku,
@@ -42,7 +39,6 @@ export {
   jollof3,
   jollof4,
   jollof6,
-  reactSvg,
   riceBalls,
   spaghetti1,
   spaghetti2,
