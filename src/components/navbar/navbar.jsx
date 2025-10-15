@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useRef, useEffect, useContext } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import './navbar.css';
 import StoreIcon from '../../assets/Icons/store-icon.png';
 import riderIcon from '../../assets/Icons/rider-icon.png';
@@ -8,6 +8,7 @@ import CartIcon from '../../assets/Icons/cart-icon.png';
 import SearchIcon from '../../assets/Icons/search-icon.png';
 import menuIcon from '../../assets/Icons/menu-icon.png';
 import closeIcon from '../../assets/Icons/close-icon.png';
+import { StoreContext } from '../../context/StoreContext';
 
 
 const DROPDOWN_ITEMS = [
@@ -17,6 +18,8 @@ const DROPDOWN_ITEMS = [
 ];
 
 const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
+  const { cartItems } = useContext(StoreContext);
+  const location = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
   const [showSearch, setShowSearch] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,6 +28,8 @@ const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
     Login: useRef(null),
   };
   const searchRef = useRef(null);
+
+  const uniqueItemsCount = Object.keys(cartItems).filter(id => cartItems[id] > 0).length;
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -65,9 +70,9 @@ const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
     <div className='navbar'>
       <Link to="/" className='logo'>QuickBite.</Link>
       <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
-        <li><Link to="/" className='tabs'>Home</Link></li>
-        <li><Link to="/about" className='tabs'>About</Link></li>
-        <li><Link to="/menu" className='tabs'>Menu</Link></li>
+        <li><Link to="/" className={`tabs ${location.pathname === '/' ? 'active' : ''}`}>Home</Link></li>
+        <li><Link to="/about" className={`tabs ${location.pathname === '/about' ? 'active' : ''}`}>About</Link></li>
+        <li><Link to="/menu" className={`tabs ${location.pathname === '/menu' ? 'active' : ''}`}>Menu</Link></li>
         <li
           className={`dropdown-btn${openDropdown === 'Register' ? ' active' : ''}`}
           ref={dropdownRefs.Register}
@@ -124,7 +129,10 @@ const Navbar = ({setShowLogin, setIsRegister, setUserType}) => {
       <div className='nav-left' ref={searchRef}>
         <img className={`search-icon ${showSearch ? 'active' : ''}`} src={SearchIcon} alt="Search" onClick={handleSearchClick} />
         <input type="text" placeholder="Search..." className={`search-input ${showSearch ? 'visible' : 'hidden'}`} />
-        <Link to="/cart"><img className="cart-icon" src={CartIcon} alt="Cart Icon" /></Link>
+        <Link to="/cart" className="cart-container">
+          <img className="cart-icon" src={CartIcon} alt="Cart Icon" />
+          <span className="cart-counter">{uniqueItemsCount}</span>
+        </Link>
       </div>
       <img src={menuOpen ? closeIcon : menuIcon} alt={menuOpen ? "Close Icon" : "Menu Icon"} className={`menu-icon ${menuOpen ? 'close' : ''}`} onClick={toggleMenu} />
     </div>

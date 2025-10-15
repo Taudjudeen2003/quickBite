@@ -8,6 +8,7 @@ import Restaurant from './pages/restaurant/restaurant'
 import Rider from './pages/rider/rider'
 import LoginPopUp from './components/loginPopUp/login'
 import Footer from './components/Footer/footer'
+import StoreContextProvider from './context/StoreContext'
 
 const App = () => {
 
@@ -16,8 +17,8 @@ const App = () => {
   const [userType, setUserType] = useState('');
 
   return (
-    <>
-    {showLogin?<LoginPopUp setShowLogin={setShowLogin} isRegister={isRegister} userType={userType} setIsRegister={setIsRegister}/>:<></>}
+    <StoreContextProvider>
+      {showLogin?<LoginPopUp setShowLogin={setShowLogin} isRegister={isRegister} userType={userType} setIsRegister={setIsRegister}/>:<></>}
       <div className='app'>
         <Navbar setShowLogin={setShowLogin} setIsRegister={setIsRegister} setUserType={setUserType}/>
         <Routes>
@@ -28,8 +29,8 @@ const App = () => {
           <Route path='/rider' element={<Rider />} />
         </Routes>
       </div>
-      <Footer />
-    </>
+      
+    </StoreContextProvider>
   )
 }
 

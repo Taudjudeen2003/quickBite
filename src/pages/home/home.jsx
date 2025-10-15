@@ -4,6 +4,7 @@ import Header from '../../components/header/header'
 import FoodMenu from '../../components/foodMenu/foodMenu'
 import AppDownload from '../../components/appDownload/appDownload'
 import FoodNavBtn from '../../components/foodNavButtons/foodNavBtn'
+import Footer from '../../components/Footer/footer'
 
 const Home = () => {
   return (
@@ -12,6 +13,7 @@ const Home = () => {
       <FoodNavBtn />
       <FoodMenu />
       <AppDownload />
+      <Footer />
     </div>
   )
 }

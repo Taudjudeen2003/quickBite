@@ -14,6 +14,29 @@
   text-align: center;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   background-color: #fff;
+  position: relative;
+  animation: fadeIn 0.6s ease-out forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.food-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.image-container {
+  position: relative;
 }
 
 .food-card img {
@@ -35,18 +58,73 @@
   font-size: 0.9em;
 }
 
-.food-card button {
-  background-color: #007bff;
+.add-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: #28a745;
   color: white;
   border: none;
-  padding: 10px 16px;
-  border-radius: 4px;
+  padding: 5px 12px;
+  border-radius: 20px;
   cursor: pointer;
-  font-size: 1em;
+  font-size: 1.3em;
+  font-weight: bold;
 }
 
-.food-card button:hover {
-  background-color: #0056b3;
+.add-btn:hover {
+  background-color: #218838;
+}
+
+.quantity-controls {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background-color: #ddd;
+  border-radius: 20px;
+}
+
+.increment-btn, .decrement-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1.2em;
+  font-weight: bold;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.increment-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.increment-btn:hover {
+  background-color: #218838;
+}
+
+.decrement-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.decrement-btn:hover {
+  background-color: #c82333;
+}
+
+.quantity {
+  font-size: 1.1em;
+  font-weight: bold;
+  min-width: 20px;
+  text-align: center;
 }
 
 

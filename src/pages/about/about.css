@@ -1,5 +1,5 @@
 .about{
-    height: 100vh;
+
 }
 .about-contents{
     height: 100%;
@@ -8,14 +8,27 @@
     justify-content: center;
     align-items: center;
     padding: 20px 0;
-    
+    margin-top: 120px;
+
 }
-.about-contents button img{
+
+/* Animation Styles */
+.about-cards, .mission-vision-contents, .our-values, .team-contents, .partnership, .story {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.about-cards.animate, .mission-vision-contents.animate, .our-values.animate, .team-contents.animate, .partnership.animate, .story.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+.story img{
     width: 20px;
     height: auto;
     margin-right: 5px;
 }
-.about-contents button{
+.story{
     display: flex;
     justify-content: center;
     padding: 8px 15px;
@@ -37,13 +50,633 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
-.about-contents h2{
+.about-header{
     text-align: center;
     font-size: 4rem;
+    font-size: max(5vw, 30px);
 }
-.about-contents p{
+.about-contents-text{
     text-align: center;
     max-width: 610px;
     font-size: max(1.5vw, 16px);
+    margin-bottom: 2rem;
+}
+.about-cards {
+    display: flex;
+    /* display: grid;
+    grid-template-columns: repeat(2, 1fr); */
+    gap: 20px;
+    margin-top: 4rem;
+}
+.cards {
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 250px;
+    transition: transform 0.3s ease;
+}
+.card1 {
+    background: rgba(255, 145, 0, 0.2);
+    border: 1px solid rgb(255, 145, 0);
+}
+.card2 {
+    background: rgba(0, 123, 255, 0.2);
+    border: 1px solid rgb(0, 123, 255);
+}
+.card3 {
+    background: rgba(40, 167, 69, 0.2);
+    border: 1px solid rgb(40, 167, 69);
+}
+.card4 {
+    background: rgba(220, 53, 69, 0.2);
+    border: 1px solid rgb(220, 53, 69);
+}
+.cards:hover {
+    transform: translateY(-5px);
+}
+.cards img {
+    width: 50px;
+    height: auto;
+    margin-bottom: 5px;
+}
+.cards h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0;
+    background: linear-gradient(90deg, #ff9100, #ffc400);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.cards p {
+    font-size: 1rem;
+    color: #666;
+}
+
+
+/* Our Mission and Vision Styling */
+
+.mission-vision-contents{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    justify-content: center;
+    align-items: center;
+    margin: 9rem 0px 2rem 0px;
+}
+.mission-content{
+    padding: 10px 20px;
+
+}
+.mission-content h4{
+    font-size: max(3.5vw, 30px);
+    background: linear-gradient(90deg, #a109a7, #c855df);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+.firstText{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1.1rem;
     margin-top: 20px;
+}
+.secondText{
+    color: #666;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1.1rem;
+    margin-top: 20px;
+}
+.mission-content button{
+    padding: 12px 25px;
+    border-radius: 30px;
+    outline: none;
+    font-size: 1.1rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 500;
+    background: linear-gradient(90deg, #980e9c, #e100ff, #ce02f7);
+    border: none;
+    margin-top: 2rem;
+    transition: all .2s ease;
+    cursor: pointer;
+
+}
+.mission-content button:hover{
+    transform: scale(1.05);
+    box-shadow: 0px 0px 50px 0px rgba(0,0,0,0.4);
+}
+
+.btn-link{
+    text-decoration: none;
+    color: white;
+}
+
+
+.vision-content{
+    background: rgba(250, 4, 217, 0.22);
+    box-shadow: 0px 0px 6px 0px rgba(221, 12, 193, 0.8);
+    border-radius: 25px;
+    padding: 25px 50px;
+}
+.vision-content img{
+    width: 80px;
+    height: auto;
+    margin-bottom: 1rem;
+}
+.vision-content h4{
+    font-size: 1.5em;
+    margin-bottom: 1rem;
+}
+.vision-content ul{
+    list-style: none;
+    padding-left: 0;
+}
+.vision-content ul li{
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 20px;
+}
+.vision-content ul li:nth-child(1)::before {
+    content: "•";
+    color: purple;
+    position: absolute;
+    left: 0;
+    margin-top: -6px;
+    font-size: 1.5em;
+}
+.vision-content ul li:nth-child(2)::before {
+    content: "•";
+    color: blue;
+    position: absolute;
+    left: 0;
+    margin-top: -6px;
+    font-size: 1.5em;
+}
+.vision-content ul li:nth-child(3)::before {
+    content: "•";
+    color: yellow;
+    position: absolute;
+    left: 0;
+    margin-top: -6px;
+    font-size: 1.5em;
+}
+.vision-content ul li:nth-child(4)::before {
+    content: "•";
+    color: orange;
+    position: absolute;
+    left: 0;
+    margin-top: -6px;
+    font-size: 1.5em;
+}
+
+/* Our Values Styling */
+
+.our-values{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem 0px 2rem 0px;
+}
+.our-values-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2.5em;
+}
+.our-values-container h2{
+    font-size: max(3.5vw, 30px);
+    background: linear-gradient(90deg, #0689a0, #80d9f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.our-values-container p{
+    font-size: 1.1rem;
+}
+.our-values-cards{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 15px;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 20px;
+    padding: 30px 40px;
+}
+.card img{
+    width: 50px;
+    height: auto;
+}
+.first-card, .second-card{
+    height: auto;
+    padding: 15px  20px;
+}
+.value-card1 {
+    background: rgba(233, 200, 11, 0.3);
+    border: 1px solid rgb(175, 153, 29);
+}
+.value-card2 {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgb(0, 0, 0);
+}
+.value-card3 {
+    background: rgba(0, 128, 128, 0.3);
+    border: 1px solid rgb(0, 128, 128);
+}
+.value-card4 {
+    background: rgba(107, 47, 4, 0.4);
+    border: 1px solid rgb(139, 69, 19);
+}
+.value-card1 img, .value-card2 img, .value-card3 img, .value-card4 img{
+    margin-bottom: 10px;
+}
+.value-card1 p, .value-card2 p, .value-card3 p, .value-card4 p{
+    margin-top: 10px;
+}
+.value-card4 img, .value-card2 img{
+    width: 40px;
+}
+
+/* Team Contents */
+
+.team-contents{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 5rem;
+    margin-bottom: 2rem;
+}
+.team-contents-header{
+    text-align: center;
+    margin-top: 2rem;
+}
+.team-contents-header h2{
+    background: linear-gradient(90deg, #9c6807, #ffb71d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: max(4vw, 30px);
+    margin-bottom: 5px;
+}
+.team-contents-header p{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1.1rem;
+}
+.personel-info{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2.2rem;
+}
+.personel-info div{
+    box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.9);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.2);
+
+}
+.personel-info div img{
+    width: 100px;
+    height: auto;
+}
+.personel-info div h1{
+    font-size: 1.2rem;
+    margin-top: 5px;
+}
+.personel-info div h3{
+    font-size: 1rem;
+    margin-top: 5px;
+    color: #a36008;
+}
+.personel-info div p{
+    margin-top: 5px;
+}
+
+/* Join Our Story */
+.partnership{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 35px;
+    background: rgba(77, 2, 10, 0.35);
+    /* background: linear-gradient(90deg, #e2b766, #bda676); */
+    border-radius: 20px;
+    border: 1px solid orange;
+    margin-top: 2rem;
+}
+.partnership h1{
+    font-size: max(3vw, 30px);
+    background: linear-gradient(90deg, #ffb71d, #9c6807);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem
+
+}
+.partnership p{
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    max-width: 600px;
+    font-weight: 600;
+
+}
+.btns{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.btn{
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    transition: all .2s ease;
+}
+.btn:hover{
+    transform: translateY(-3px);
+    scale: 1.1;
+}
+.order{
+    outline: none;
+    border: none;
+    background: linear-gradient(90deg, #d69b2c, #ffae00);
+    font-weight: 600;
+}
+.partner{
+    outline: none;
+    background: rgba(167, 123, 5, 0.7);
+    box-shadow: 0px 0px 2px 0px rgba(97, 53, 3, 0.9);
+    border: none;
+}
+.btn-link1, .btn-link2{
+    text-decoration: none;
+
+}
+.btn-link1{
+    color: black;
+
+}
+.btn-link2{
+    color: white;
+    font-weight: 600;
+}
+
+/* Media Queries for Responsiveness */
+
+/* Tablet and smaller screens */
+@media (max-width: 768px) {
+    .about-contents {
+        padding: 20px 10px;
+        margin-top: 100px;
+    }
+
+    .about-header {
+        font-size: max(6vw, 28px);
+    }
+
+    .about-contents-text {
+        font-size: max(2vw, 14px);
+        max-width: 100%;
+    }
+
+    .about-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .cards {
+        width: 80%;
+        max-width: 300px;
+    }
+
+    .mission-vision-contents {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin: 5rem 0 2rem 0;
+    }
+
+    .mission-content {
+        padding: 10px;
+    }
+
+    .mission-content h4 {
+        font-size: max(4vw, 28px);
+    }
+
+    .vision-content {
+        padding: 20px 30px;
+    }
+
+    .our-values-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 20px 30px;
+    }
+
+    .team-contents {
+        padding: 35px 2rem;
+    }
+
+    .team-contents-header h2 {
+        font-size: max(5vw, 28px);
+    }
+
+    .personel-info {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .partnership {
+        padding: 20px 20px;
+    }
+
+    .partnership h1 {
+        font-size: max(4vw, 28px);
+    }
+
+    .partnership p {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+
+    .btns {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+    .about-contents {
+        padding: 15px 5px;
+        margin-top: 80px;
+    }
+
+    .story {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+
+    .about-header {
+        font-size: max(7vw, 24px);
+    }
+
+    .about-contents-text {
+        font-size: max(2.5vw, 12px);
+    }
+
+    .about-cards {
+        gap: 10px;
+    }
+
+    .cards {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .cards img {
+        width: 40px;
+    }
+
+    .cards h3 {
+        font-size: 1.2rem;
+    }
+
+    .cards p {
+        font-size: 0.9rem;
+    }
+
+    .mission-vision-contents {
+        gap: 1.5rem;
+        margin: 4rem 0 2rem 0;
+    }
+
+    .mission-content h4 {
+        font-size: max(5vw, 24px);
+    }
+
+    .firstText, .secondText {
+        font-size: 1rem;
+    }
+
+    .mission-content button {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    .vision-content {
+        padding: 15px 20px;
+    }
+
+    .vision-content img {
+        width: 60px;
+    }
+
+    .vision-content h4 {
+        font-size: 1.3em;
+    }
+
+    .vision-content ul li {
+        font-size: 1rem;
+    }
+
+    .our-values-container h2 {
+        font-size: max(5vw, 24px);
+    }
+
+    .our-values-container p {
+        font-size: 1rem;
+    }
+
+    .our-values-cards {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px 20px;
+    }
+
+    .card img {
+        width: 40px;
+    }
+
+    .first-card, .second-card {
+        padding: 10px 15px;
+    }
+
+    .team-contents {
+        padding: 25px 1rem;
+    }
+
+    .team-contents-header h2 {
+        font-size: max(6vw, 24px);
+    }
+
+    .team-contents-header p {
+        font-size: 1rem;
+    }
+
+    .personel-info div {
+        padding: 20px 15px;
+    }
+
+    .personel-info div img {
+        width: 80px;
+    }
+
+    .personel-info div h1 {
+        font-size: 1.1rem;
+    }
+
+    .personel-info div h3 {
+        font-size: 0.9rem;
+    }
+
+    .personel-info div p {
+        font-size: 0.9rem;
+    }
+
+    .partnership {
+        padding: 15px 15px;
+        margin-top: 1.5rem;
+    }
+
+    .partnership h1 {
+        font-size: max(5vw, 24px);
+    }
+
+    .partnership p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
 }

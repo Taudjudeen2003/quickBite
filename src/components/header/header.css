@@ -74,6 +74,9 @@ body{
     flex-wrap: wrap;
     justify-content: center;
 }
+.header-btns-link{
+    text-decoration: none;
+}
 .order-now {
     display: flex;
     align-items: center;

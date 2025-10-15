@@ -40,6 +40,17 @@
     background: linear-gradient(90deg, #adaba9, #b4b4b3);
 }
 
+.foodNavBtns li.active {
+    background: linear-gradient(90deg, #ff9100, #e2af06);
+    color: white;
+    box-shadow: 0px 0px 10px rgba(255, 145, 0, 0.5);
+}
+
+.foodNavBtns li.active:hover {
+    scale: 1.05;
+    background: linear-gradient(90deg, #ff9100, #e2af06);
+}
+
 /* Media queries for responsiveness */
 @media (max-width: 768px) {
     .foodNav {
@@ -57,6 +68,10 @@
         justify-content: center;
     }
     .foodNavBtns li {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    .foodNavBtns li.active {
         padding: 8px 15px;
         font-size: 0.9rem;
     }
@@ -78,6 +93,10 @@
         margin-top: 1rem;
     }
     .foodNavBtns li {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    .foodNavBtns li.active {
         padding: 6px 12px;
         font-size: 0.8rem;
     }
